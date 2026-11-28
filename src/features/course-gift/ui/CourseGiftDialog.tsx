@@ -15,7 +15,7 @@ export type CourseGiftDialogProps = {
 };
 
 const fieldClassName =
-  'w-full min-w-0 max-w-full rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
+  'w-full min-w-0 max-w-full scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
 
 const secondaryButtonClassName =
   'w-full rounded-2xl border border-border bg-background px-4 py-3 text-base font-medium text-text-primary transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
@@ -94,7 +94,7 @@ export const CourseGiftDialog = ({
       ref={dialogRef}
       aria-labelledby={titleId}
       aria-busy={form.isSaving}
-      className="m-auto box-border max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-surface p-4 text-text-primary shadow-sm backdrop:bg-black/60 sm:p-6"
+      className="m-auto box-border max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] max-w-lg min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-surface p-4 text-text-primary shadow-sm backdrop:bg-black/60 sm:p-6"
       onCancel={(event) => {
         event.preventDefault();
         requestClose();
@@ -114,7 +114,7 @@ export const CourseGiftDialog = ({
           </h2>
           <button
             type="button"
-            className="shrink-0 rounded-2xl border border-border bg-background px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-background px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60 lg:min-h-0"
             onClick={requestClose}
             disabled={form.isSaving}
           >

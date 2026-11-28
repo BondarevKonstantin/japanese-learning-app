@@ -26,10 +26,15 @@ type EditorSession = {
 };
 
 const fieldClassName =
-  'w-full rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
+  'w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
 
 const secondaryButtonClassName =
   'rounded-2xl border border-border bg-background px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60';
+
+const dialogSecondaryButtonClassName = `${secondaryButtonClassName} inline-flex min-h-11 max-w-full items-center justify-center text-center whitespace-normal lg:min-h-0`;
+
+const dialogPrimaryButtonClassName =
+  'inline-flex min-h-11 max-w-full items-center justify-center rounded-2xl bg-primary px-5 py-3 text-center text-sm font-medium whitespace-normal text-white transition hover:opacity-90 lg:min-h-0';
 
 export const TheoryYoutubeControls = ({
   markdown,
@@ -202,7 +207,7 @@ export const TheoryYoutubeControls = ({
         <dialog
           ref={dialogRef}
           aria-labelledby="theory-youtube-block-title"
-          className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-border bg-surface p-6 text-text-primary shadow-sm backdrop:bg-black/60"
+          className="m-auto max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] max-w-xl min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-surface p-6 text-text-primary shadow-sm backdrop:bg-black/60"
           onClose={completeClose}
         >
           <h2 id="theory-youtube-block-title" className="text-xl font-semibold">
@@ -211,14 +216,14 @@ export const TheoryYoutubeControls = ({
 
           {session.invalid ? (
             <div className="mt-4 flex flex-col gap-4">
-              <p className="rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+              <p className="break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                 Не удалось разобрать этот видеоблок. Текст урока не изменён.
               </p>
-              <div className="flex justify-end">
+              <div className="flex min-w-0 flex-wrap justify-end">
                 <button
                   type="button"
                   data-close-focus="true"
-                  className={secondaryButtonClassName}
+                  className={dialogSecondaryButtonClassName}
                   onClick={requestClose}
                 >
                   Отмена
@@ -227,14 +232,14 @@ export const TheoryYoutubeControls = ({
             </div>
           ) : (
             <form
-  className="mt-5 flex flex-col gap-5"
-  onSubmit={(event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    handleApply();
-  }}
->
-              <label className="flex flex-col gap-2">
+              className="mt-5 flex min-w-0 flex-col gap-5"
+              onSubmit={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                handleApply();
+              }}
+            >
+              <label className="flex min-w-0 flex-col gap-2">
                 <span className="text-sm font-medium">Ссылка на YouTube</span>
                 <input
                   data-autofocus="true"
@@ -263,28 +268,29 @@ export const TheoryYoutubeControls = ({
               ) : null}
 
               {formError ? (
-                <p className="rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+                <p className="break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                   {formError}
                 </p>
               ) : null}
 
-              <div className="flex flex-wrap items-center justify-end gap-3">
+              <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
                 {session.replaceRange ? (
                   <button
                     type="button"
-                    className={`${secondaryButtonClassName} mr-auto`}
+                    className={`${dialogSecondaryButtonClassName} mr-auto`}
                     onClick={handleDelete}
                   >
                     Удалить
                   </button>
                 ) : null}
-                <button type="button" className={secondaryButtonClassName} onClick={requestClose}>
+                <button
+                  type="button"
+                  className={dialogSecondaryButtonClassName}
+                  onClick={requestClose}
+                >
                   Отмена
                 </button>
-                <button
-                  type="submit"
-                  className="rounded-2xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:opacity-90"
-                >
+                <button type="submit" className={dialogPrimaryButtonClassName}>
                   {session.replaceRange ? 'Сохранить' : 'Вставить'}
                 </button>
               </div>

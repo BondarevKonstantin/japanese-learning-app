@@ -189,24 +189,23 @@ export const TeacherLessonSubmissionReviewPage = () => {
 
   return (
     <AppLayout disableOverflowHidden>
-      <div className="flex min-h-full flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+      <div className="flex min-h-full min-w-0 flex-col">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Teacher panel</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">Проверка работы</h1>
-            <p className="mt-2 text-text-secondary">
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">Проверка работы</h1>
+            <p className="mt-2 break-words text-text-secondary">
               {lesson ? `Урок: ${lesson.title}` : 'Работа ученика'}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full min-w-0 sm:w-auto sm:shrink-0">
             <Link
               to={backToSubmissionsRoute}
-              className="rounded-2xl border border-border bg-surface px-4 py-3 font-medium text-text-primary transition hover:bg-background"
+              className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl border border-border bg-surface px-4 py-3 text-center font-medium text-text-primary transition hover:bg-background sm:w-auto"
             >
               Назад к списку работ
             </Link>
-
           </div>
         </div>
 

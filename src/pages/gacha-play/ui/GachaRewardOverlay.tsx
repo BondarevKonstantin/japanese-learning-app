@@ -113,8 +113,8 @@ export const GachaRewardOverlay = ({
       aria-labelledby="gacha-reward-title"
       className="gacha-reward-overlay absolute inset-0 z-30 overflow-x-hidden overflow-y-auto bg-black/70 backdrop-blur-[2px]"
     >
-      <div className="flex min-h-full w-full items-center justify-center px-4 py-8">
-        <div className="flex w-full min-w-0 max-w-[46rem] flex-col items-center gap-8">
+      <div className="flex min-h-full w-full flex-col items-center px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="my-auto flex w-full min-w-0 max-w-[46rem] flex-col items-center gap-8">
           <h2 id="gacha-reward-title" className="sr-only">
             Закрытые карты
           </h2>

@@ -216,38 +216,40 @@ export const TeacherLessonPracticePage = () => {
   };
 
   return (
-    <AppLayout disableOverflowHidden>
-      <div className="flex h-full min-h-0 flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+    <AppLayout>
+      <div className="flex h-full min-h-0 min-w-0 max-w-full flex-col max-lg:overflow-y-auto lg:overflow-hidden">
+        <div className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Teacher panel</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">Практика урока</h1>
-            <p className="mt-2 text-text-secondary">
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">
+              Практика урока
+            </h1>
+            <p className="mt-2 break-words text-text-secondary">
               {lesson ? `Урок: ${lesson.title}` : 'Добавляй задания для урока'}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full min-w-0 sm:w-auto sm:shrink-0">
             <Link
               to={submissionsRoute}
-              className="rounded-2xl border border-border bg-surface px-4 py-3 font-medium text-text-primary transition hover:bg-background"
+              className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl border border-border bg-surface px-4 py-3 text-center font-medium text-text-primary transition hover:bg-background sm:w-auto"
             >
               Проверка работ
             </Link>
           </div>
         </div>
 
-        <div className="mt-8 grid min-h-0 flex-1 gap-8 lg:grid-cols-[420px_1fr]">
-          <div className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm">
+        <div className="mt-8 grid min-w-0 gap-8 max-lg:flex-none lg:min-h-0 lg:flex-1 lg:grid-cols-[420px_1fr]">
+          <div className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full lg:min-h-0 lg:overflow-y-auto">
             <h2 className="text-xl font-semibold text-text-primary">Добавить задание</h2>
 
-            <form className="mt-6 flex flex-1 flex-col gap-4" onSubmit={handleSubmit}>
-              <label className="flex flex-col gap-2">
+            <form className="mt-6 flex min-w-0 flex-col gap-4 lg:flex-1" onSubmit={handleSubmit}>
+              <label className="flex min-w-0 flex-col gap-2">
                 <span className="text-sm font-medium text-text-primary">Тип</span>
                 <select
                   value={type}
                   onChange={(event) => setType(event.target.value as LessonPracticeItemType)}
-                  className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                  className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                 >
                   {typeOptions.map((option) => (
                     <option key={option} value={option}>
@@ -257,13 +259,13 @@ export const TeacherLessonPracticePage = () => {
                 </select>
               </label>
 
-              <label className="flex flex-col gap-2">
+              <label className="flex min-w-0 flex-col gap-2">
                 <span className="text-sm font-medium text-text-primary">Вопрос</span>
                 <textarea
                   value={question}
                   onChange={(event) => setQuestion(event.target.value)}
                   rows={4}
-                  className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                  className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                   placeholder={
                     type === 'textarea'
                       ? 'Например, Напиши небольшое сочинение о своём дне'
@@ -283,13 +285,13 @@ export const TeacherLessonPracticePage = () => {
               />
 
               {type === 'multiple_choice' ? (
-                <label className="flex flex-col gap-2">
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium text-text-primary">Варианты ответа</span>
                   <textarea
                     value={optionsText}
                     onChange={(event) => setOptionsText(event.target.value)}
                     rows={5}
-                    className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                    className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                     placeholder={`kawaii\nkawai\nyasashii`}
                     required
                   />
@@ -298,13 +300,13 @@ export const TeacherLessonPracticePage = () => {
 
               {type !== 'textarea' ? (
                 <>
-                  <label className="flex flex-col gap-2">
+                  <label className="flex min-w-0 flex-col gap-2">
                     <span className="text-sm font-medium text-text-primary">Правильный ответ</span>
                     <input
                       type="text"
                       value={correctAnswer}
                       onChange={(event) => setCorrectAnswer(event.target.value)}
-                      className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                      className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                       placeholder={type === 'input' ? 'Например, 行く; いく' : 'Например, kawaii'}
                       required
                     />
@@ -324,23 +326,23 @@ export const TeacherLessonPracticePage = () => {
                 </div>
               )}
 
-              <label className="flex flex-col gap-2">
+              <label className="flex min-w-0 flex-col gap-2">
                 <span className="text-sm font-medium text-text-primary">Пояснение</span>
                 <textarea
                   value={explanation}
                   onChange={(event) => setExplanation(event.target.value)}
                   rows={4}
-                  className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                  className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                   placeholder="Необязательно"
                 />
               </label>
 
-              <div className="mt-auto" />
+              <div className="lg:mt-auto" />
 
               <button
                 type="submit"
                 disabled={isSubmitting || isUploadingImage || !question.trim()}
-                className="mt-2 rounded-2xl bg-primary px-4 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-2 inline-flex min-h-11 items-center justify-center rounded-2xl bg-primary px-4 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting
                   ? editingItemId
@@ -356,21 +358,21 @@ export const TeacherLessonPracticePage = () => {
               <button
                 type="button"
                 onClick={resetForm}
-                className="mt-2 rounded-2xl border border-border bg-surface px-4 py-3 font-medium text-text-primary transition hover:bg-background"
+                className="mt-2 inline-flex min-h-11 items-center justify-center rounded-2xl border border-border bg-surface px-4 py-3 font-medium text-text-primary transition hover:bg-background"
               >
                 Отмена
               </button>
             ) : null}
 
             {errorMessage ? (
-              <p className="mt-4 rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+              <p className="mt-4 break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                 {errorMessage}
               </p>
             ) : null}
           </div>
 
-          <div className="flex min-h-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm">
-            <div className="flex items-center justify-between gap-4">
+          <div className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full lg:min-h-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-semibold text-text-primary">Список заданий</h2>
               <p className="text-sm text-text-secondary">Всего: {items.length}</p>
             </div>
@@ -380,20 +382,22 @@ export const TeacherLessonPracticePage = () => {
             ) : items.length === 0 ? (
               <p className="mt-6 text-text-secondary">У этого урока пока нет практики.</p>
             ) : (
-              <div className="mt-6 min-h-0 flex-1 overflow-auto pr-2">
+              <div className="mt-6 min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-auto lg:pr-2">
                 <div className="grid gap-4">
                   {items.map((item, index) => (
                     <div
                       key={item.id}
-                      className="rounded-3xl border border-border bg-background p-5"
+                      className="min-w-0 rounded-3xl border border-border bg-background p-5"
                     >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
+                      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                        <div className="min-w-0 flex-1">
                           <p className="text-sm text-text-secondary">
                             Задание {index + 1} · {typeLabelMap[item.type]}
                           </p>
 
-                          <h3 className="mt-1 font-semibold text-text-primary">{item.question}</h3>
+                          <h3 className="mt-1 break-words font-semibold text-text-primary">
+                            {item.question}
+                          </h3>
 
                           <PracticeItemMedia
                             imageBlock={item.image_block}
@@ -405,7 +409,7 @@ export const TeacherLessonPracticePage = () => {
                               {item.options.map((option) => (
                                 <span
                                   key={option}
-                                  className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-text-primary"
+                                  className="max-w-full break-words rounded-full border border-border bg-surface px-3 py-1 text-sm text-text-primary"
                                 >
                                   {option}
                                 </span>
@@ -413,7 +417,7 @@ export const TeacherLessonPracticePage = () => {
                             </div>
                           ) : null}
 
-                          <p className="mt-3 text-sm text-text-secondary">
+                          <p className="mt-3 break-words text-sm text-text-secondary">
                             Правильный ответ:{' '}
                             <span className="text-text-primary">
                               {item.type === 'textarea'
@@ -425,17 +429,17 @@ export const TeacherLessonPracticePage = () => {
                           </p>
 
                           {item.explanation ? (
-                            <p className="mt-2 text-sm text-text-secondary">
+                            <p className="mt-2 break-words text-sm text-text-secondary">
                               Пояснение: {item.explanation}
                             </p>
                           ) : null}
                         </div>
 
-                        <div className="flex shrink-0 gap-2">
+                        <div className="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row">
                           <button
                             type="button"
                             onClick={() => handleStartEdit(item)}
-                            className="shrink-0 rounded-2xl border border-border px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface"
+                            className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-border px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface sm:min-h-0 sm:w-auto"
                           >
                             Редактировать
                           </button>
@@ -443,7 +447,7 @@ export const TeacherLessonPracticePage = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(item.id)}
-                            className="shrink-0 rounded-2xl border border-accent px-4 py-2 text-sm font-medium text-accent transition hover:bg-secondary"
+                            className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-accent px-4 py-2 text-sm font-medium text-accent transition hover:bg-secondary sm:min-h-0 sm:w-auto"
                           >
                             Удалить
                           </button>

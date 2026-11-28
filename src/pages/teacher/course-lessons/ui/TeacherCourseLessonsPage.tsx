@@ -70,29 +70,28 @@ export const TeacherCourseLessonsPage = () => {
 
   return (
     <AppLayout>
-      <div className="flex h-full min-h-0 flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+      <div className="flex h-full min-h-0 min-w-0 flex-col max-lg:overflow-y-auto">
+        <div className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Teacher panel</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">Уроки курса</h1>
-            <p className="mt-2 text-text-secondary">
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">Уроки курса</h1>
+            <p className="mt-2 break-words text-text-secondary">
               Создавай и наполняй уроки для выбранного курса
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row sm:flex-wrap sm:items-center">
             <BackButton fallbackTo={routes.teacherCourses} />
             <Link
               to={createLessonRoute}
-              className="rounded-2xl bg-primary px-4 py-3 font-medium text-white transition hover:opacity-90"
+              className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl bg-primary px-4 py-3 text-center font-medium text-white transition hover:opacity-90 sm:w-auto"
             >
               Создать урок
             </Link>
-
           </div>
         </div>
 
-        <div className="mt-8 flex min-h-0 flex-1 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm">
+        <div className="mt-8 flex flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm max-lg:flex-none lg:min-h-0 lg:flex-1">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-xl font-semibold text-text-primary">Список уроков</h2>
             <p className="text-sm text-text-secondary">Всего: {lessons.length}</p>
@@ -121,7 +120,7 @@ export const TeacherCourseLessonsPage = () => {
               </Link>
             </div>
           ) : (
-            <div className="mt-6 min-h-0 flex-1 overflow-auto pr-2">
+            <div className="mt-6 min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-auto lg:pr-2">
               <div className="grid gap-4">
                 {lessons.map((lesson, index) => {
                   const isStatusUpdating = statusUpdatingLessonId === lesson.id;

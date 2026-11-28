@@ -66,18 +66,18 @@ export const ImageLightbox = ({ image, onClose }: ImageLightboxProps) => {
     >
       {image ? (
         <div
-          className="flex h-full w-full items-center justify-center p-4"
+          className="flex h-full min-h-0 w-full items-center justify-center pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               requestClose();
             }
           }}
         >
-          <div className="flex max-w-full flex-col items-end gap-3">
+          <div className="flex max-h-full min-h-0 max-w-full flex-col items-end gap-3">
             <button
               ref={closeButtonRef}
               type="button"
-              className="rounded-2xl bg-surface px-4 py-2 text-sm font-medium text-text-primary shadow-sm transition hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-2xl bg-surface px-4 py-2 text-sm font-medium text-text-primary shadow-sm transition hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               onClick={requestClose}
             >
               Закрыть
@@ -85,7 +85,7 @@ export const ImageLightbox = ({ image, onClose }: ImageLightboxProps) => {
             <img
               src={image.src}
               alt={image.alt}
-              className="h-auto max-h-[calc(100dvh-6rem)] w-auto max-w-[92vw] object-contain"
+              className="h-auto max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-auto max-w-[min(92vw,calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right)))] object-contain"
             />
           </div>
         </div>

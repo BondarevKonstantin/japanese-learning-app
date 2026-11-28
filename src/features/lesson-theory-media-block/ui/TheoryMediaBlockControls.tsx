@@ -36,10 +36,15 @@ type EditorSession = {
 };
 
 const fieldClassName =
-  'w-full rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
+  'w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light';
 
 const secondaryButtonClassName =
   'rounded-2xl border border-border bg-background px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60';
+
+const dialogSecondaryButtonClassName = `${secondaryButtonClassName} inline-flex min-h-11 max-w-full items-center justify-center text-center whitespace-normal lg:min-h-0`;
+
+const dialogPrimaryButtonClassName =
+  'inline-flex min-h-11 max-w-full items-center justify-center rounded-2xl bg-primary px-5 py-3 text-center text-sm font-medium whitespace-normal text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 lg:min-h-0';
 
 const ALIGN_LABEL: Record<TheoryMediaAlign, string> = {
   left: 'Слева',
@@ -269,7 +274,7 @@ export const TheoryMediaBlockControls = ({
         <dialog
           ref={dialogRef}
           aria-labelledby="theory-media-block-title"
-          className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-3xl overflow-y-auto rounded-3xl border border-border bg-surface p-6 text-text-primary shadow-sm backdrop:bg-black/60"
+          className="m-auto max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] max-w-3xl min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-surface p-6 text-text-primary shadow-sm backdrop:bg-black/60"
           onClose={completeClose}
         >
           <h2 id="theory-media-block-title" className="text-xl font-semibold">
@@ -278,14 +283,14 @@ export const TheoryMediaBlockControls = ({
 
           {session.invalid ? (
             <div className="mt-4 flex flex-col gap-4">
-              <p className="rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+              <p className="break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                 Не удалось разобрать этот блок изображений. Текст урока не изменён.
               </p>
-              <div className="flex justify-end">
+              <div className="flex min-w-0 flex-wrap justify-end">
                 <button
                   type="button"
                   data-close-focus="true"
-                  className={secondaryButtonClassName}
+                  className={dialogSecondaryButtonClassName}
                   onClick={requestClose}
                 >
                   Отмена
@@ -293,9 +298,9 @@ export const TheoryMediaBlockControls = ({
               </div>
             </div>
           ) : (
-            <div className="mt-5 flex flex-col gap-5">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="flex flex-col gap-2">
+            <div className="mt-5 flex min-w-0 flex-col gap-5">
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium">Выравнивание</span>
                   <select
                     data-autofocus="true"
@@ -320,7 +325,7 @@ export const TheoryMediaBlockControls = ({
                   </select>
                 </label>
 
-                <label className="flex flex-col gap-2">
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium">Расстояние</span>
                   <select
                     value={draft.gap}
@@ -353,7 +358,7 @@ export const TheoryMediaBlockControls = ({
                   return (
                     <fieldset
                       key={index}
-                      className="rounded-2xl border border-border bg-background p-4"
+                      className="min-w-0 rounded-2xl border border-border bg-background p-4"
                     >
                       <legend className="px-2 text-sm font-medium">Изображение {index + 1}</legend>
                       <div className="mt-3 flex flex-col gap-3">
@@ -365,7 +370,7 @@ export const TheoryMediaBlockControls = ({
                           />
                         ) : null}
 
-                        <label className="flex flex-col gap-2">
+                        <label className="flex min-w-0 flex-col gap-2">
                           <span className="text-sm font-medium">URL изображения</span>
                           <input
                             type="url"
@@ -397,7 +402,7 @@ export const TheoryMediaBlockControls = ({
                           />
                           <label
                             htmlFor={`theory-media-upload-${index}`}
-                            className={`${secondaryButtonClassName} inline-flex cursor-pointer ${
+                            className={`${dialogSecondaryButtonClassName} cursor-pointer ${
                               uploadingIndex !== null ? 'pointer-events-none opacity-60' : ''
                             }`}
                           >
@@ -405,7 +410,7 @@ export const TheoryMediaBlockControls = ({
                           </label>
                         </div>
 
-                        <label className="flex flex-col gap-2">
+                        <label className="flex min-w-0 flex-col gap-2">
                           <span className="text-sm font-medium">Размер</span>
                           <select
                             value={String(item.width)}
@@ -428,7 +433,7 @@ export const TheoryMediaBlockControls = ({
                           </select>
                         </label>
 
-                        <label className="flex flex-col gap-2">
+                        <label className="flex min-w-0 flex-col gap-2">
                           <span className="text-sm font-medium">Подпись</span>
                           <input
                             type="text"
@@ -439,10 +444,10 @@ export const TheoryMediaBlockControls = ({
                           />
                         </label>
 
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex min-w-0 flex-wrap gap-2">
                           <button
                             type="button"
-                            className={secondaryButtonClassName}
+                            className={dialogSecondaryButtonClassName}
                             disabled={index === 0 || uploadingIndex !== null}
                             onClick={() => {
                               setFormError('');
@@ -453,7 +458,7 @@ export const TheoryMediaBlockControls = ({
                           </button>
                           <button
                             type="button"
-                            className={secondaryButtonClassName}
+                            className={dialogSecondaryButtonClassName}
                             disabled={index === draft.items.length - 1 || uploadingIndex !== null}
                             onClick={() => {
                               setFormError('');
@@ -464,7 +469,7 @@ export const TheoryMediaBlockControls = ({
                           </button>
                           <button
                             type="button"
-                            className={secondaryButtonClassName}
+                            className={dialogSecondaryButtonClassName}
                             disabled={draft.items.length === 1 || uploadingIndex !== null}
                             onClick={() => {
                               setFormError('');
@@ -483,7 +488,7 @@ export const TheoryMediaBlockControls = ({
               {draft.items.length < THEORY_MEDIA_MAX_ITEMS ? (
                 <button
                   type="button"
-                  className={secondaryButtonClassName}
+                  className={dialogSecondaryButtonClassName}
                   disabled={uploadingIndex !== null}
                   onClick={() => {
                     setFormError('');
@@ -505,23 +510,27 @@ export const TheoryMediaBlockControls = ({
               </div>
 
               {formError ? (
-                <p className="rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+                <p className="break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                   {formError}
                 </p>
               ) : null}
               {uploadError ? (
-                <p className="rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+                <p className="break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                   {uploadError}
                 </p>
               ) : null}
 
-              <div className="flex justify-end gap-3">
-                <button type="button" className={secondaryButtonClassName} onClick={requestClose}>
+              <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
+                <button
+                  type="button"
+                  className={dialogSecondaryButtonClassName}
+                  onClick={requestClose}
+                >
                   Отмена
                 </button>
                 <button
                   type="button"
-                  className="rounded-2xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className={dialogPrimaryButtonClassName}
                   disabled={uploadingIndex !== null}
                   onClick={handleApply}
                 >

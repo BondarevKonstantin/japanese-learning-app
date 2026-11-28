@@ -113,12 +113,14 @@ export const LessonResultsPage = () => {
 
   return (
     <AppLayout disableOverflowHidden>
-      <div className="flex min-h-full flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div>
+      <div className="flex min-h-full min-w-0 flex-col">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Результаты проверки</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">{lesson?.title ?? 'Урок'}</h1>
-            <p className="mt-2 text-text-secondary">
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">
+              {lesson?.title ?? 'Урок'}
+            </h1>
+            <p className="mt-2 break-words text-text-secondary">
               {submissionStatus === 'reviewed'
                 ? reviewedAt
                   ? `Работа проверена: ${new Date(reviewedAt).toLocaleString()}`
@@ -127,10 +129,10 @@ export const LessonResultsPage = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full min-w-0 sm:w-auto sm:shrink-0">
             <Link
               to={backToLessonRoute}
-              className="rounded-2xl border border-border bg-surface px-4 py-3 font-medium text-text-primary transition hover:bg-background"
+              className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl border border-border bg-surface px-4 py-3 text-center font-medium text-text-primary transition hover:bg-background sm:w-auto"
             >
               Назад к уроку
             </Link>
@@ -159,10 +161,10 @@ export const LessonResultsPage = () => {
                 return (
                   <div
                     key={item.answer_id}
-                    className="rounded-3xl border border-border bg-background p-5"
+                    className="min-w-0 rounded-3xl border border-border bg-background p-5"
                   >
                     <p className="text-sm text-text-secondary">Задание {index + 1}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-text-primary">
+                    <h3 className="mt-2 break-words text-lg font-semibold text-text-primary">
                       {item.question}
                     </h3>
 
@@ -171,22 +173,22 @@ export const LessonResultsPage = () => {
                       imageUrl={item.image_url ?? practiceItem?.image_url ?? null}
                     />
 
-                    <div className="mt-4 grid gap-2 text-sm">
-                      <p className="text-text-secondary">
+                    <div className="mt-4 grid min-w-0 gap-2 text-sm">
+                      <p className="min-w-0 break-words text-text-secondary">
                         Ваш ответ:{' '}
                         <span className="text-text-primary">{item.answer_text || '—'}</span>
                       </p>
 
                       {item.practice_item_type !== 'textarea' ? (
                         <>
-                          <p className="text-text-secondary">
+                          <p className="min-w-0 break-words text-text-secondary">
                             Правильный ответ:{' '}
                             <span className="text-text-primary">
                               {formatCorrectAnswer(item.correct_answer) || '—'}
                             </span>
                           </p>
 
-                          <p className="text-text-secondary">
+                          <p className="min-w-0 break-words text-text-secondary">
                             Автопроверка:{' '}
                             <span className="text-text-primary">
                               {item.is_auto_correct === true
@@ -198,13 +200,13 @@ export const LessonResultsPage = () => {
                           </p>
                         </>
                       ) : (
-                        <p className="text-text-secondary">
+                        <p className="min-w-0 break-words text-text-secondary">
                           Формат проверки:{' '}
                           <span className="text-text-primary">Проверено учителем вручную</span>
                         </p>
                       )}
 
-                      <p className="text-text-secondary">
+                      <p className="min-w-0 break-words text-text-secondary">
                         Комментарий учителя:{' '}
                         <span className="text-text-primary">
                           {item.teacher_comment || 'Комментарий не добавлен'}
@@ -212,7 +214,7 @@ export const LessonResultsPage = () => {
                       </p>
 
                       {item.explanation ? (
-                        <p className="text-text-secondary">
+                        <p className="min-w-0 break-words text-text-secondary">
                           Пояснение: <span className="text-text-primary">{item.explanation}</span>
                         </p>
                       ) : null}

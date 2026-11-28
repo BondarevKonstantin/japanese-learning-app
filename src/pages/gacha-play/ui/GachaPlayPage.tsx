@@ -69,8 +69,8 @@ export const GachaPlayPage = () => {
 
       <GachaFireflies />
 
-      <div className="pointer-events-none relative z-[2] flex min-h-0 flex-1 items-center justify-center px-4 pt-20 pb-4 [container-type:size]">
-        <div className="aspect-square w-[min(100cqw,100cqh)] ml-12 mt-15">
+      <div className="pointer-events-none relative z-[2] flex min-h-0 flex-1 items-center justify-center px-4 pt-[max(5rem,calc(env(safe-area-inset-top)+3.5rem))] pb-4 [container-type:size]">
+        <div className="aspect-square w-[min(100cqw,100cqh)] lg:ml-12 lg:mt-15">
           <DotLottieReact
             src={gachaMachineSrc}
             autoplay={false}
@@ -82,11 +82,11 @@ export const GachaPlayPage = () => {
         </div>
       </div>
 
-      <div className="absolute top-4 left-4 z-10">
+      <div className="absolute top-[max(1rem,env(safe-area-inset-top))] left-[max(1rem,env(safe-area-inset-left))] z-20">
         <BackButton fallbackTo={routes.courseGacha.replace(':courseId', courseId)} label="Назад" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-sm shrink-0 px-4 pb-4 lg:absolute lg:top-24 lg:right-24 lg:mx-0 lg:w-64 lg:max-w-none lg:px-0 lg:pb-0">
+      <div className="relative z-10 mx-auto -mt-4 max-h-full min-h-0 w-full max-w-sm overflow-y-auto px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:absolute lg:top-24 lg:right-24 lg:mx-0 lg:mt-0 lg:max-h-none lg:w-64 lg:max-w-none lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
         <GachaPlayControls
           availablePulls={availablePulls}
           remainingCards={remainingCards}

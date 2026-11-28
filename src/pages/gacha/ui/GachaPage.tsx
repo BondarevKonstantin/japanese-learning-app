@@ -51,28 +51,28 @@ export const GachaPage = () => {
 
   if (!courseId) {
     return (
-      <AppLayout>
+      <AppLayout allowPageScroll>
         <div className="p-6 text-accent">Course id не найден</div>
       </AppLayout>
     );
   }
 
   return (
-    <AppLayout>
-      <div className="flex h-full min-h-0 flex-col">
+    <AppLayout allowPageScroll>
+      <div className="min-w-0">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Student panel</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">Гача курса</h1>
-            <p className="mt-2 text-text-secondary">
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">Гача курса</h1>
+            <p className="mt-2 break-words text-text-secondary">
               Крути гачу, открывай карты и собирай коллекцию
             </p>
           </div>
 
         </div>
 
-        <div className="mt-8 min-h-0 flex-1">
-          <div className="flex min-h-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm">
+        <div className="mt-6 sm:mt-8">
+          <div className="flex flex-col rounded-3xl border border-border bg-surface p-4 shadow-sm sm:p-6">
             <h2 className="text-xl font-semibold text-text-primary">Прогресс</h2>
 
             {isLoading ? (
@@ -118,24 +118,24 @@ export const GachaPage = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link
                     to={routes.courseGachaPlay.replace(':courseId', courseId)}
-                    className="rounded-2xl bg-primary px-5 py-3 font-medium text-white transition hover:opacity-90"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-5 py-3 text-center font-medium text-white transition hover:opacity-90 sm:w-auto"
                   >
                     Крутить
                   </Link>
 
                   <Link
                     to={routes.courseCollection.replace(':courseId', courseId)}
-                    className="rounded-2xl border border-border bg-surface px-5 py-3 font-medium text-text-primary transition hover:bg-background"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-border bg-surface px-5 py-3 text-center font-medium text-text-primary transition hover:bg-background sm:w-auto"
                   >
                     Открыть коллекцию
                   </Link>
                 </div>
 
                 {!errorMessage && (totalCards === 0 || availablePulls === 0) ? (
-                  <p className="mt-4 text-sm text-text-secondary">
+                  <p className="mt-4 break-words text-sm text-text-secondary">
                     {totalCards === 0
                       ? 'У этого курса пока нет гача-карт.'
                       : 'Сейчас нет доступных круток.'}
@@ -145,7 +145,7 @@ export const GachaPage = () => {
             )}
 
             {errorMessage ? (
-              <p className="mt-4 rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+              <p className="mt-4 break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
                 {errorMessage}
               </p>
             ) : null}

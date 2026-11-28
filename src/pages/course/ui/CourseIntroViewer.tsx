@@ -10,7 +10,7 @@ type CourseIntroViewerProps = {
 };
 
 const controlClassName =
-  'rounded-2xl border border-border bg-background px-3 py-2 text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-default disabled:opacity-40';
+  'inline-flex min-h-11 max-w-full items-center justify-center rounded-2xl border border-border bg-background px-3 py-2 text-center text-sm font-medium text-text-primary transition hover:bg-surface disabled:cursor-default disabled:opacity-40';
 
 export const CourseIntroViewer = ({ onClose, onComplete }: CourseIntroViewerProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -129,7 +129,7 @@ export const CourseIntroViewer = ({ onClose, onComplete }: CourseIntroViewerProp
           )}
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 bg-surface px-3 py-2 sm:px-4">
+        <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2 bg-surface pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pl-[max(1rem,env(safe-area-inset-left))] sm:pr-[max(1rem,env(safe-area-inset-right))]">
           <button
             type="button"
             className={controlClassName}
@@ -138,7 +138,7 @@ export const CourseIntroViewer = ({ onClose, onComplete }: CourseIntroViewerProp
           >
             Назад
           </button>
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             {COURSE_STORY_SLIDES.map((item, index) => (
               <span
                 key={item.src}
@@ -153,7 +153,7 @@ export const CourseIntroViewer = ({ onClose, onComplete }: CourseIntroViewerProp
           {isLastSlide ? (
             <button
               type="button"
-              className="rounded-2xl bg-primary px-3 py-2 text-sm font-medium text-white transition hover:opacity-90"
+              className="inline-flex min-h-11 max-w-full items-center justify-center rounded-2xl bg-primary px-3 py-2 text-center text-sm font-medium text-white transition hover:opacity-90"
               onClick={finishIntro}
             >
               Начать курс

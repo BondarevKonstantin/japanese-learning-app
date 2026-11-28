@@ -151,7 +151,7 @@ export const GachaImageEditor = ({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 max-w-full flex-col gap-3">
       <div
         role="group"
         aria-label="Положение изображения в рамке"
@@ -171,7 +171,11 @@ export const GachaImageEditor = ({
 
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium text-text-primary">Кадрирование</span>
-        <div role="group" aria-label="Режим кадрирования" className="grid grid-cols-2 gap-2">
+        <div
+          role="group"
+          aria-label="Режим кадрирования"
+          className="flex flex-wrap gap-2 lg:grid lg:grid-cols-2"
+        >
           {fitOptions.map((option) => {
             const selected = transform.fit === option.fit;
 
@@ -181,7 +185,7 @@ export const GachaImageEditor = ({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => handleFitChange(option.fit)}
-                className={`min-w-0 rounded-2xl border px-2 py-2 text-center text-sm font-medium leading-snug transition ${
+                className={`inline-flex min-h-11 min-w-0 max-w-full flex-[1_1_11rem] items-center justify-center whitespace-normal rounded-2xl border px-2 py-2 text-center text-sm font-medium leading-snug transition lg:min-h-0 lg:w-full lg:flex-none ${
                   selected
                     ? 'border-primary bg-primary-light text-text-primary'
                     : 'border-border text-text-primary hover:bg-background'
@@ -218,7 +222,7 @@ export const GachaImageEditor = ({
               ),
             );
           }}
-          className="w-full accent-primary"
+          className="w-full min-w-0 accent-primary"
         />
       </label>
 
@@ -238,7 +242,7 @@ export const GachaImageEditor = ({
             ),
           )
         }
-        className="rounded-2xl border border-border px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-background"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-border px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-background lg:min-h-0 lg:w-auto"
       >
         Сбросить
       </button>

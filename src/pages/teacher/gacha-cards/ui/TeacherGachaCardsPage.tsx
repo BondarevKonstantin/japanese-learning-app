@@ -465,12 +465,14 @@ export const TeacherGachaCardsPage = () => {
 
   return (
     <AppLayout>
-      <div className="flex h-full min-h-0 flex-col max-lg:overflow-y-auto">
+      <div className="flex h-full min-h-0 min-w-0 max-w-full flex-col max-lg:overflow-y-auto">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Teacher panel</p>
-            <h1 className="mt-2 text-3xl font-bold text-text-primary">Гача-карты</h1>
-            <p className="mt-2 text-text-secondary">Добавление и просмотр карт для курса</p>
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">Гача-карты</h1>
+            <p className="mt-2 break-words text-text-secondary">
+              Добавление и просмотр карт для курса
+            </p>
             {!isFinalized && cards.some((card) => savedDescriptionText(card).length === 0) ? (
               <p className="mt-2 text-sm text-text-secondary">
                 Перед финализацией у каждой карты должно быть описание.
@@ -479,9 +481,9 @@ export const TeacherGachaCardsPage = () => {
           </div>
 
           {isFinalized ? (
-            <div className="w-full rounded-2xl border border-primary bg-primary-light px-4 py-3 text-sm text-text-primary sm:w-auto">
+            <div className="w-full min-w-0 rounded-2xl border border-primary bg-primary-light px-4 py-3 text-sm text-text-primary sm:w-auto">
               <p className="font-semibold">Коллекция финализирована</p>
-              <p className="mt-1 text-text-secondary">
+              <p className="mt-1 break-words text-text-secondary">
                 {gachaConfig.cards_count} карт · {gachaConfig.reward_lessons_count} уроков ·{' '}
                 {gachaConfig.pulls_per_lesson} попыток за урок · {gachaConfig.cards_per_pull} карт
                 за попытку
@@ -502,22 +504,22 @@ export const TeacherGachaCardsPage = () => {
         </div>
 
         {errorMessage ? (
-          <p className="mt-4 rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
+          <p className="mt-4 break-words rounded-2xl border border-accent bg-secondary px-4 py-3 text-sm text-accent">
             {errorMessage}
           </p>
         ) : null}
 
         <div
-          className={`mt-8 grid min-h-0 gap-8 max-lg:flex-none lg:min-h-0 lg:flex-1 lg:overflow-hidden ${
+          className={`mt-8 grid min-w-0 gap-8 max-lg:flex-none lg:min-h-0 lg:flex-1 lg:overflow-hidden ${
             isFinalized ? '' : 'lg:grid-cols-[360px_1fr]'
           }`}
         >
           {!isFinalized ? (
-            <div className="flex min-h-0 min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full lg:overflow-y-auto">
+            <div className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full lg:min-h-0 lg:overflow-y-auto">
               <h2 className="text-xl font-semibold text-text-primary">Добавить карту</h2>
 
-              <form className="mt-6 flex flex-1 flex-col gap-4" onSubmit={handleSubmit}>
-                <label className="flex flex-col gap-2">
+              <form className="mt-6 flex min-w-0 flex-col gap-4 lg:flex-1" onSubmit={handleSubmit}>
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium text-text-primary">
                     Название на японском
                   </span>
@@ -525,19 +527,19 @@ export const TeacherGachaCardsPage = () => {
                     type="text"
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
-                    className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                    className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                     placeholder="Например, かわいい"
                     required
                   />
                 </label>
 
-                <label className="flex flex-col gap-2">
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium text-text-primary">Описание</span>
                   <textarea
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                     rows={4}
-                    className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                    className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                     placeholder="Текст, который ученик увидит после открытия карты"
                     required
                   />
@@ -552,14 +554,14 @@ export const TeacherGachaCardsPage = () => {
                       void handleFileChange(event);
                     }}
                     disabled={isSubmitting || isReadingImage}
-                    className="block w-full min-w-0 text-sm text-text-primary file:mr-3 file:rounded-xl file:border-0 file:bg-primary file:px-3 file:py-2 file:text-sm file:font-medium file:text-white"
+                    className="block w-full min-w-0 scroll-mb-[40dvh] text-base text-text-primary file:mr-3 file:rounded-xl file:border-0 file:bg-primary file:px-3 file:py-2 file:text-base file:font-medium file:text-white lg:text-sm lg:file:text-sm"
                   />
                   <span className="text-xs text-text-secondary">
                     PNG, JPEG или WebP, не больше 5 МБ
                   </span>
                 </label>
 
-                <label className="flex flex-col gap-2">
+                <label className="flex min-w-0 flex-col gap-2">
                   <span className="text-sm font-medium text-text-primary">Редкость</span>
                   <select
                     value={rarity}
@@ -567,7 +569,7 @@ export const TeacherGachaCardsPage = () => {
                       handleFormRarityChange(event.target.value as GachaCardRarity)
                     }
                     disabled={isSubmitting}
-                    className="rounded-2xl border border-border bg-background px-4 py-3 text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
+                    className="min-h-11 w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light"
                   >
                     {rarityOptions.map((option) => (
                       <option key={option} value={option}>
@@ -589,7 +591,7 @@ export const TeacherGachaCardsPage = () => {
                   />
                 ) : null}
 
-                <div className="mt-auto" />
+                <div className="lg:mt-auto" />
 
                 <button
                   type="submit"
@@ -599,7 +601,7 @@ export const TeacherGachaCardsPage = () => {
                     title.trim().length === 0 ||
                     description.trim().length === 0
                   }
-                  className="mt-2 rounded-2xl bg-primary px-4 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-2 inline-flex min-h-11 items-center justify-center rounded-2xl bg-primary px-4 py-3 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? 'Создание...' : 'Создать карту'}
                 </button>
@@ -607,8 +609,8 @@ export const TeacherGachaCardsPage = () => {
             </div>
           ) : null}
 
-          <div className="flex min-h-0 min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full">
-            <div className="flex items-center justify-between gap-4">
+          <div className="flex min-w-0 flex-col rounded-3xl border border-border bg-surface p-6 shadow-sm lg:h-full lg:min-h-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-semibold text-text-primary">Галерея карт</h2>
               <p className="text-sm text-text-secondary">Всего: {cards.length}</p>
             </div>
@@ -618,10 +620,13 @@ export const TeacherGachaCardsPage = () => {
             ) : cards.length === 0 ? (
               <p className="mt-6 text-text-secondary">У этого курса пока нет карт.</p>
             ) : (
-              <div className="mt-6 min-h-0 flex-1 overflow-auto pr-2">
+              <div className="mt-6 min-w-0 lg:min-h-0 lg:flex-1 lg:overflow-auto lg:pr-2">
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {cards.map((card) => (
-                    <div key={card.id} className="rounded-3xl border border-border bg-background">
+                    <div
+                      key={card.id}
+                      className="min-w-0 rounded-3xl border border-border bg-background"
+                    >
                       <div className="px-3 pt-3">
                         <GachaCard
                           rarity={card.rarity}
@@ -632,14 +637,14 @@ export const TeacherGachaCardsPage = () => {
                       </div>
 
                       <div className="p-4">
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <h3 className="font-semibold text-text-primary">{card.title}</h3>
-                          </div>
+                        <div className="flex min-w-0 flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-3">
+                          <h3 className="min-w-0 break-words font-semibold text-text-primary">
+                            {card.title}
+                          </h3>
 
                           {isFinalized ? (
                             <span
-                              className={`rounded-full border px-3 py-1 text-xs font-medium ${rarityClassMap[card.rarity]}`}
+                              className={`w-fit rounded-full border px-3 py-1 text-xs font-medium ${rarityClassMap[card.rarity]}`}
                             >
                               {rarityLabelMap[card.rarity]}
                             </span>
@@ -651,7 +656,7 @@ export const TeacherGachaCardsPage = () => {
                               }
                               disabled={rarityUpdatingCardId === card.id}
                               aria-label={`Редкость карты ${card.title}`}
-                              className="rounded-xl border border-border bg-surface px-2 py-1 text-xs text-text-primary disabled:cursor-not-allowed disabled:opacity-60"
+                              className="min-h-11 w-full min-w-0 scroll-mb-[40dvh] rounded-xl border border-border bg-surface px-3 py-2 text-base text-text-primary disabled:cursor-not-allowed disabled:opacity-60 lg:min-h-0 lg:w-auto lg:shrink-0 lg:px-2 lg:py-1 lg:text-xs"
                             >
                               {rarityOptions.map((option) => (
                                 <option key={option} value={option}>
@@ -669,7 +674,7 @@ export const TeacherGachaCardsPage = () => {
                               : 'Описание не добавлено'}
                           </p>
 
-                          <label className="mt-3 flex flex-col gap-2">
+                          <label className="mt-3 flex min-w-0 flex-col gap-2">
                             <span className="text-sm font-medium text-text-primary">Описание</span>
                             <textarea
                               value={descriptionDrafts[card.id] ?? ''}
@@ -692,12 +697,14 @@ export const TeacherGachaCardsPage = () => {
                               rows={3}
                               disabled={descriptionSavingCardId === card.id || isFinalizing}
                               aria-label={`Описание карты ${card.title}`}
-                              className="rounded-2xl border border-border bg-surface px-3 py-2 text-sm text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:opacity-60"
+                              className="w-full min-w-0 scroll-mb-[40dvh] rounded-2xl border border-border bg-surface px-3 py-2 text-base text-text-primary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light disabled:cursor-not-allowed disabled:opacity-60 lg:text-sm"
                             />
                           </label>
 
                           {descriptionErrors[card.id] ? (
-                            <p className="mt-2 text-sm text-accent">{descriptionErrors[card.id]}</p>
+                            <p className="mt-2 break-words text-sm text-accent">
+                              {descriptionErrors[card.id]}
+                            </p>
                           ) : null}
 
                           <button
@@ -710,7 +717,7 @@ export const TeacherGachaCardsPage = () => {
                               isFinalizing ||
                               (descriptionDrafts[card.id] ?? '').trim().length === 0
                             }
-                            className="mt-3 w-full rounded-2xl bg-primary px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 lg:min-h-0"
                           >
                             {descriptionSavingCardId === card.id
                               ? 'Сохранение...'
@@ -722,7 +729,7 @@ export const TeacherGachaCardsPage = () => {
                           <button
                             type="button"
                             onClick={() => handleDelete(card)}
-                            className="mt-4 w-full rounded-2xl border border-accent px-4 py-2 text-sm font-medium text-accent transition hover:bg-secondary"
+                            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-accent px-4 py-2 text-sm font-medium text-accent transition hover:bg-secondary lg:min-h-0"
                           >
                             Удалить
                           </button>
