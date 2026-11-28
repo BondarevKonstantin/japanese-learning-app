@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { signOut } from '@/features/auth-by-email/api/signOut';
+import { beginLogoutRedirect, cancelLogoutRedirect } from '@/features/logout/lib/logoutRedirect';
+import { routes } from '@/shared/config/routes';
 import { cn } from '@/shared/lib/cn';
 
 type LogoutButtonProps = {
@@ -8,15 +11,20 @@ type LogoutButtonProps = {
 };
 
 export const LogoutButton = ({ className, label = 'Выйти' }: LogoutButtonProps) => {
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleLogout = async () => {
+    beginLogoutRedirect();
+
     try {
       setErrorMessage('');
       setIsLoading(true);
       await signOut();
+      navigate(routes.home, { replace: true });
     } catch (error) {
+      cancelLogoutRedirect();
       console.error('Logout failed', error);
       setErrorMessage('Не удалось выйти. Попробуйте ещё раз.');
     } finally {

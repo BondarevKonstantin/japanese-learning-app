@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuth } from '@/app/providers/auth/useAuth';
+import { isLogoutRedirectPending } from '@/features/logout/lib/logoutRedirect';
 import { LogoutButton } from '@/features/logout/ui/LogoutButton';
 import { routes } from '@/shared/config/routes';
 
@@ -16,6 +17,10 @@ export const ProtectedRoute = () => {
   }
 
   if (!isAuthenticated) {
+    if (isLogoutRedirectPending()) {
+      return <Navigate to={routes.home} replace />;
+    }
+
     return <Navigate to={routes.login} replace state={{ from: location }} />;
   }
 

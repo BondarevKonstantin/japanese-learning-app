@@ -1,9 +1,19 @@
-import { Navigate, Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuth } from '@/app/providers/auth/useAuth';
+import { resolvePostAuthPath } from '@/app/router/resolvePostAuthPath';
+import { cancelLogoutRedirect } from '@/features/logout/lib/logoutRedirect';
 import { routes } from '@/shared/config/routes';
 
 export const PublicAuthRoute = () => {
-  const { isLoading, isAuthenticated } = useAuth();
+  const { isLoading, isAuthenticated, profile } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && location.pathname === routes.home) {
+      cancelLogoutRedirect();
+    }
+  }, [isAuthenticated, isLoading, location.pathname]);
 
   if (isLoading) {
     return (
@@ -14,7 +24,9 @@ export const PublicAuthRoute = () => {
   }
 
   if (isAuthenticated) {
-    return <Navigate to={routes.courses} replace />;
+    return (
+      <Navigate to={resolvePostAuthPath(location.state, profile?.role ?? null)} replace />
+    );
   }
 
   return <Outlet />;

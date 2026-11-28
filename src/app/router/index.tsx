@@ -28,12 +28,12 @@ import { EditLessonPage } from '@/pages/teacher/edit-lesson/ui/EditLessonPage';
 
 export const router = createBrowserRouter([
   {
-    path: routes.home,
-    element: <HomePage />,
-  },
-  {
     element: <PublicAuthRoute />,
     children: [
+      {
+        path: routes.home,
+        element: <HomePage />,
+      },
       {
         path: routes.register,
         element: <RegisterPage />,
