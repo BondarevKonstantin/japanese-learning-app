@@ -1,0 +1,86 @@
+@keyframes gacha-card-details-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gacha-card-details-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gacha-card-details-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gacha-card-details-dialog {
+  background: transparent;
+}
+
+.gacha-card-details-dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: gacha-card-details-fade 220ms ease-out both;
+}
+
+.gacha-card-details-card {
+  width: min(22.5rem, calc(100vw - 2.5rem), calc((100svh - 7.5rem) * 2 / 3));
+  max-width: 100%;
+  animation: gacha-card-details-card-in 240ms ease-out both;
+}
+
+.gacha-card-details-copy {
+  width: min(28rem, calc(100vw - 2.5rem));
+  max-width: 100%;
+  animation: gacha-card-details-copy-in 240ms ease-out both;
+}
+
+@media (min-width: 768px) {
+  .gacha-card-details-copy {
+    width: min(28rem, calc(100vw - 22.5rem - 6rem));
+  }
+}
+
+.gacha-collection-card-button {
+  transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gacha-collection-card-button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha-card-details-dialog::backdrop,
+  .gacha-card-details-card,
+  .gacha-card-details-copy,
+  .gacha-collection-card-button {
+    animation: none;
+    transition: none;
+  }
+
+  .gacha-collection-card-button:hover {
+    transform: none;
+  }
+}
