@@ -1,13 +1,9 @@
 import { supabase } from '@/shared/api/supabase/client';
 import type {
   LessonSubmission,
-  StudentSubmissionProfile,
   TeacherLessonSubmissionListItem,
 } from '@/entities/lesson-submission/model/types';
-
-type StudentProfileRow = StudentSubmissionProfile & {
-  id: string;
-};
+import { getTeacherSubmissionProfiles } from '@/features/lesson-submission/api/getTeacherSubmissionProfiles';
 
 export const getLessonSubmissions = async (
   lessonId: string,
@@ -24,36 +20,17 @@ export const getLessonSubmissions = async (
   }
 
   const submissions = (submissionRows ?? []) as LessonSubmission[];
-  const studentIds = [...new Set(submissions.map((submission) => submission.user_id))];
 
-  if (studentIds.length === 0) {
+  if (submissions.length === 0) {
     return [];
   }
 
-  const { data: profileRows, error: profilesError } = await supabase
-    .from('profiles')
-    .select('id, display_name, email')
-    .in('id', studentIds);
-
-  if (profilesError) {
-    throw profilesError;
-  }
-
-  const profilesById = new Map(
-    ((profileRows ?? []) as StudentProfileRow[]).map((profile) => [profile.id, profile]),
+  const profilesBySubmissionId = await getTeacherSubmissionProfiles(
+    submissions.map((submission) => submission.id),
   );
 
-  return submissions.map((submission) => {
-    const profile = profilesById.get(submission.user_id);
-
-    return {
-      ...submission,
-      student_profile: profile
-        ? {
-            display_name: profile.display_name,
-            email: profile.email,
-          }
-        : null,
-    };
-  });
+  return submissions.map((submission) => ({
+    ...submission,
+    student_profile: profilesBySubmissionId.get(submission.id) ?? null,
+  }));
 };

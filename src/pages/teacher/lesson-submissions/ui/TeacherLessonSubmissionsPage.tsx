@@ -6,17 +6,13 @@ import { getLessonById } from '@/entities/lesson/api/getLessonById';
 import type { Lesson } from '@/entities/lesson/model/types';
 import type { TeacherLessonSubmissionListItem } from '@/entities/lesson-submission/model/types';
 import { getLessonSubmissions } from '@/features/lesson-submission/api/getLessonSubmissions';
+import { getStudentDisplayName } from '@/features/lesson-submission/lib/getStudentDisplayName';
 import { routes } from '@/shared/config/routes';
 
 const submissionStatusLabelMap: Record<TeacherLessonSubmissionListItem['status'], string> = {
   submitted: 'На проверке',
   reviewed: 'Проверено',
 };
-
-const getStudentDisplayName = (submission: TeacherLessonSubmissionListItem) =>
-  submission.student_profile?.display_name?.trim() ||
-  submission.student_profile?.email ||
-  'Имя ученика не указано';
 
 export const TeacherLessonSubmissionsPage = () => {
   const { courseId: courseIdParam, lessonId: lessonIdParam } = useParams<{
@@ -125,7 +121,7 @@ export const TeacherLessonSubmissionsPage = () => {
                       <div>
                         <p className="text-sm text-text-secondary">Работа {index + 1}</p>
                         <h3 className="mt-1 text-lg font-semibold text-text-primary">
-                          Ученик: {getStudentDisplayName(submission)}
+                          Ученик: {getStudentDisplayName(submission.student_profile)}
                         </h3>
 
                         <div className="mt-3 grid gap-2 text-sm text-text-secondary">

@@ -4,7 +4,7 @@ import type {
   TeacherLessonSubmissionDetails,
   TeacherLessonSubmissionReviewItem,
 } from '@/entities/lesson-submission/model/types';
-import { getProfile } from '@/entities/user/api/getProfile';
+import { getTeacherSubmissionProfiles } from '@/features/lesson-submission/api/getTeacherSubmissionProfiles';
 
 type PracticeItemRow = {
   id: string;
@@ -57,8 +57,8 @@ export const getLessonSubmissionById = async (
     throw new Error('Работа не найдена');
   }
 
-  const [studentProfile, answersResult] = await Promise.all([
-    getProfile(submission.user_id),
+  const [profilesBySubmissionId, answersResult] = await Promise.all([
+    getTeacherSubmissionProfiles([submission.id]),
     supabase
       .from('lesson_submission_answers')
       .select(
@@ -117,12 +117,7 @@ export const getLessonSubmissionById = async (
 
   return {
     submission: submission as LessonSubmission,
-    student_profile: studentProfile
-      ? {
-          display_name: studentProfile.display_name,
-          email: studentProfile.email,
-        }
-      : null,
+    student_profile: profilesBySubmissionId.get(submission.id) ?? null,
     answers,
   };
 };

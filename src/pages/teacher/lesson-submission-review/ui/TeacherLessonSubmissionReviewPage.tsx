@@ -14,6 +14,7 @@ import type {
 import { PracticeItemMedia } from '@/features/lesson-practice-media/ui/PracticeItemMedia';
 import { getLessonSubmissionById } from '@/features/lesson-submission/api/getLessonSubmissionById';
 import { reviewLessonSubmission } from '@/features/lesson-submission/api/reviewLessonSubmission';
+import { getStudentDisplayName } from '@/features/lesson-submission/lib/getStudentDisplayName';
 import { routes } from '@/shared/config/routes';
 
 const formatCorrectAnswer = (value: string | string[]) => {
@@ -23,9 +24,6 @@ const formatCorrectAnswer = (value: string | string[]) => {
 
   return value;
 };
-
-const getStudentDisplayName = (profile: StudentSubmissionProfile | null) =>
-  profile?.display_name?.trim() || profile?.email || 'Имя ученика не указано';
 
 const readErrorMessage = (error: unknown, fallback: string) => {
   if (error instanceof Error && error.message) {
