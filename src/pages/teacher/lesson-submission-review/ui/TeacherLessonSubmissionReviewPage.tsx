@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { AppLayout } from '@/app/layouts/AppLayout';
+import { useAuth } from '@/app/providers/auth/useAuth';
 import { getLessonById } from '@/entities/lesson/api/getLessonById';
 import type { Lesson } from '@/entities/lesson/model/types';
 import { getLessonPracticeItems } from '@/entities/lesson-practice/api/getLessonPracticeItems';
@@ -15,6 +16,7 @@ import { PracticeItemMedia } from '@/features/lesson-practice-media/ui/PracticeI
 import { getLessonSubmissionById } from '@/features/lesson-submission/api/getLessonSubmissionById';
 import { reviewLessonSubmission } from '@/features/lesson-submission/api/reviewLessonSubmission';
 import { getStudentDisplayName } from '@/features/lesson-submission/lib/getStudentDisplayName';
+import { resolveSubmissionReviewBackPath } from '@/features/lesson-submission/lib/teacherSubmissionsQuery';
 import { routes } from '@/shared/config/routes';
 
 const formatCorrectAnswer = (value: string | string[]) => {
@@ -33,8 +35,23 @@ const readErrorMessage = (error: unknown, fallback: string) => {
   return fallback;
 };
 
+const sameRouteId = (left: string, right: string) => left.toLowerCase() === right.toLowerCase();
+
 export const TeacherLessonSubmissionReviewPage = () => {
+  const { user } = useAuth();
+  const { courseId, lessonId, submissionId } = useParams<{
+    courseId: string;
+    lessonId: string;
+    submissionId: string;
+  }>();
+  const pageKey = `${user?.id ?? ''}:${courseId ?? ''}:${lessonId ?? ''}:${submissionId ?? ''}`;
+
+  return <TeacherLessonSubmissionReviewPageView key={pageKey} />;
+};
+
+const TeacherLessonSubmissionReviewPageView = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const {
     courseId: courseIdParam,
     lessonId: lessonIdParam,
@@ -58,23 +75,38 @@ export const TeacherLessonSubmissionReviewPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [mediaNotice, setMediaNotice] = useState('');
+  const isActiveRef = useRef(true);
 
   useEffect(() => {
+    isActiveRef.current = true;
+    let cancelled = false;
+
     const loadData = async () => {
-      if (!lessonIdParam || !submissionIdParam) {
+      if (!courseIdParam || !lessonIdParam || !submissionIdParam) {
         setErrorMessage('Lesson id или submission id не найден');
         setIsLoading(false);
         return;
       }
 
+      setIsLoading(true);
       setErrorMessage('');
       setMediaNotice('');
+      setLesson(null);
+      setSubmission(null);
+      setStudentProfile(null);
+      setAnswers([]);
+      setTeacherComments({});
+      setPracticeItemsById(new Map());
 
       const [lessonResult, submissionResult, practiceItemsResult] = await Promise.allSettled([
         getLessonById(lessonIdParam),
         getLessonSubmissionById(submissionIdParam),
         getLessonPracticeItems(lessonIdParam),
       ]);
+
+      if (cancelled) {
+        return;
+      }
 
       if (lessonResult.status === 'rejected') {
         setErrorMessage(
@@ -92,10 +124,25 @@ export const TeacherLessonSubmissionReviewPage = () => {
         return;
       }
 
+      const loadedLesson = lessonResult.value;
       const submissionDetails = submissionResult.value;
+      const loadedSubmission = submissionDetails.submission;
+      const submissionMatchesRoute =
+        sameRouteId(loadedSubmission.id, submissionIdParam) &&
+        sameRouteId(loadedSubmission.lesson_id, lessonIdParam) &&
+        sameRouteId(loadedSubmission.course_id, courseIdParam) &&
+        sameRouteId(loadedLesson.id, lessonIdParam) &&
+        sameRouteId(loadedLesson.course_id, courseIdParam) &&
+        sameRouteId(loadedLesson.course_id, loadedSubmission.course_id);
 
-      setLesson(lessonResult.value);
-      setSubmission(submissionDetails.submission);
+      if (!submissionMatchesRoute) {
+        setErrorMessage('Работа не относится к выбранному уроку или курсу.');
+        setIsLoading(false);
+        return;
+      }
+
+      setLesson(loadedLesson);
+      setSubmission(loadedSubmission);
       setStudentProfile(submissionDetails.student_profile);
       setAnswers(submissionDetails.answers);
 
@@ -125,17 +172,25 @@ export const TeacherLessonSubmissionReviewPage = () => {
     };
 
     void loadData();
-  }, [lessonIdParam, submissionIdParam]);
 
-  const backToSubmissionsRoute = useMemo(() => {
-    if (!courseIdParam || !lessonIdParam) {
-      return routes.teacherCourses;
-    }
+    return () => {
+      cancelled = true;
+      isActiveRef.current = false;
+    };
+  }, [courseIdParam, lessonIdParam, submissionIdParam]);
 
-    return routes.teacherLessonSubmissions
-      .replace(':courseId', courseIdParam)
-      .replace(':lessonId', lessonIdParam);
-  }, [courseIdParam, lessonIdParam]);
+  const backToSubmissionsRoute = useMemo(
+    () =>
+      resolveSubmissionReviewBackPath({
+        state: location.state,
+        courseId: courseIdParam ?? null,
+        lessonId: lessonIdParam ?? null,
+        teacherSubmissionsPath: routes.teacherSubmissions,
+        lessonSubmissionsPattern: routes.teacherLessonSubmissions,
+        fallbackPath: routes.teacherCourses,
+      }),
+    [courseIdParam, lessonIdParam, location.state],
+  );
 
   const handleCommentChange = (answerId: string, value: string) => {
     setTeacherComments((prev) => ({
@@ -145,12 +200,25 @@ export const TeacherLessonSubmissionReviewPage = () => {
   };
 
   const handleSubmitReview = async () => {
-    if (!submissionIdParam) {
-      setErrorMessage('Submission id не найден');
+    if (!submission || !lesson || !courseIdParam || !lessonIdParam || !submissionIdParam) {
+      setErrorMessage('Работа не относится к выбранному уроку или курсу.');
       return;
     }
 
-    if (submission?.status === 'reviewed') {
+    const loadedSubmissionMatchesRoute =
+      sameRouteId(submission.id, submissionIdParam) &&
+      sameRouteId(submission.lesson_id, lessonIdParam) &&
+      sameRouteId(submission.course_id, courseIdParam) &&
+      sameRouteId(lesson.id, lessonIdParam) &&
+      sameRouteId(lesson.course_id, courseIdParam) &&
+      sameRouteId(lesson.course_id, submission.course_id);
+
+    if (!loadedSubmissionMatchesRoute) {
+      setErrorMessage('Работа не относится к выбранному уроку или курсу.');
+      return;
+    }
+
+    if (submission.status === 'reviewed') {
       setErrorMessage('Эта работа уже проверена. Повторная отправка результата недоступна.');
       return;
     }
@@ -167,13 +235,23 @@ export const TeacherLessonSubmissionReviewPage = () => {
         })),
       });
 
+      if (!isActiveRef.current) {
+        return;
+      }
+
       navigate(backToSubmissionsRoute);
     } catch (error) {
+      if (!isActiveRef.current) {
+        return;
+      }
+
       const message =
         error instanceof Error ? error.message : 'Не удалось отправить результаты ученику';
       setErrorMessage(message);
     } finally {
-      setIsSubmitting(false);
+      if (isActiveRef.current) {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -191,7 +269,9 @@ export const TeacherLessonSubmissionReviewPage = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-sm font-medium text-accent">Teacher panel</p>
-            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">Проверка работы</h1>
+            <h1 className="mt-2 break-words text-3xl font-bold text-text-primary">
+              Проверка работы
+            </h1>
             <p className="mt-2 break-words text-text-secondary">
               {lesson ? `Урок: ${lesson.title}` : 'Работа ученика'}
             </p>
@@ -217,7 +297,9 @@ export const TeacherLessonSubmissionReviewPage = () => {
           {isLoading ? (
             <p className="text-text-secondary">Загрузка...</p>
           ) : !submission ? (
-            <p className="text-text-secondary">Работа не найдена.</p>
+            errorMessage ? null : (
+              <p className="text-text-secondary">Работа не найдена.</p>
+            )
           ) : (
             <>
               <div className="rounded-3xl border border-border bg-background p-5">

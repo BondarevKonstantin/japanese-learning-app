@@ -5,6 +5,7 @@ import { getLessonsByCourse } from '@/entities/lesson/api/getLessonsByCourse';
 import { updateLessonStatus } from '@/entities/lesson/api/updateLessonStatus';
 import { lessonStatusClassMap, lessonStatusLabelMap } from '@/entities/lesson/model/status';
 import type { Lesson, LessonStatus } from '@/entities/lesson/model/types';
+import { buildTeacherSubmissionsPath } from '@/features/lesson-submission/lib/teacherSubmissionsQuery';
 import { routes } from '@/shared/config/routes';
 import { BackButton } from '@/shared/ui/BackButton';
 
@@ -193,6 +194,17 @@ export const TeacherCourseLessonsPage = () => {
                           className="rounded-2xl border border-border bg-surface px-4 py-3 text-center font-medium text-text-primary transition hover:bg-background"
                         >
                           Практика
+                        </Link>
+                        <Link
+                          to={buildTeacherSubmissionsPath(routes.teacherSubmissions, {
+                            courseId: courseIdParam,
+                            lessonId: lesson.id,
+                            status: 'submitted',
+                            page: 1,
+                          })}
+                          className="inline-flex min-h-11 items-center justify-center rounded-2xl border border-border bg-surface px-4 py-3 text-center font-medium text-text-primary transition hover:bg-background"
+                        >
+                          Проверка работ
                         </Link>
                       </div>
 

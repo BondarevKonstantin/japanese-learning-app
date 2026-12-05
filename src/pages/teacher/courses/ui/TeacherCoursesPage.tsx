@@ -99,6 +99,12 @@ export const TeacherCoursesPage = () => {
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row sm:flex-wrap sm:items-center">
             <BackButton fallbackTo={routes.home} />
             <Link
+              to={routes.teacherSubmissions}
+              className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl bg-primary px-4 py-3 text-center font-medium text-white transition hover:opacity-90 sm:w-auto"
+            >
+              Проверка работ
+            </Link>
+            <Link
               to={routes.teacherCreateCourse}
               className="inline-flex min-h-11 w-full items-center justify-center break-words rounded-2xl bg-primary px-4 py-3 text-center font-medium text-white transition hover:opacity-90 sm:w-auto"
             >
@@ -182,9 +188,7 @@ export const TeacherCoursesPage = () => {
                             isStatusUpdating || course.status === 'published' || !isGachaFinalized
                           }
                           title={
-                            isGachaFinalized
-                              ? undefined
-                              : 'Сначала финализируйте коллекцию gacha'
+                            isGachaFinalized ? undefined : 'Сначала финализируйте коллекцию gacha'
                           }
                           className="rounded-2xl bg-primary px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                         >

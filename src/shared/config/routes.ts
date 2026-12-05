@@ -26,6 +26,8 @@ export const routes = {
   courseGachaPlay: '/courses/:courseId/gacha/play',
   courseCollection: '/courses/:courseId/collection',
 
+  teacherSubmissions: '/teacher/submissions',
+
   teacherLessonSubmissions: '/teacher/courses/:courseId/lessons/:lessonId/submissions',
 
   teacherLessonSubmissionReview:

@@ -19,6 +19,7 @@ import { CreateLessonPage } from '@/pages/teacher/create-lesson/ui/CreateLessonP
 import { TeacherLessonPracticePage } from '@/pages/teacher/lesson-practice/ui/TeacherLessonPracticePage';
 import { TeacherLessonSubmissionsPage } from '@/pages/teacher/lesson-submissions/ui/TeacherLessonSubmissionsPage';
 import { TeacherLessonSubmissionReviewPage } from '@/pages/teacher/lesson-submission-review/ui/TeacherLessonSubmissionReviewPage';
+import { TeacherSubmissionsPage } from '@/pages/teacher/submissions/ui/TeacherSubmissionsPage';
 import { CoursesPage } from '@/pages/courses/ui/CoursesPage';
 import { CoursePage } from '@/pages/course/ui/CoursePage';
 import { LessonPage } from '@/pages/lesson/ui/LessonPage';
@@ -53,6 +54,10 @@ export const router = createBrowserRouter([
           {
             path: routes.teacherCourses,
             element: <TeacherCoursesPage />,
+          },
+          {
+            path: routes.teacherSubmissions,
+            element: <TeacherSubmissionsPage />,
           },
           {
             path: routes.teacherCreateCourse,

@@ -55,6 +55,11 @@ export type TeacherLessonSubmissionListItem = LessonSubmission & {
   student_profile: StudentSubmissionProfile | null;
 };
 
+export type TeacherSubmissionQueueItem = TeacherLessonSubmissionListItem & {
+  course_title: string;
+  lesson_title: string;
+};
+
 export type TeacherLessonSubmissionReviewItem = {
   answer_id: string;
   submission_id: string;
