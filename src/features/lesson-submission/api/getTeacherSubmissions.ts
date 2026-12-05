@@ -244,6 +244,11 @@ const countSubmissions = async (
   return count;
 };
 
+export const countTeacherCourseSubmissions = (
+  courseId: string,
+  status: LessonSubmissionStatus,
+): Promise<number> => countSubmissions([courseId], null, status);
+
 type ParsedQueueRow = {
   submission: LessonSubmission;
   courseTitle: string;
